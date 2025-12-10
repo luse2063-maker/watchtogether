@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncWatch Room</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Plyr CSS -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+</head>
+
+<body>
+    <div class="room-container">
+        <!-- Left Section: Video Player -->
+        <div class="video-section">
+            <div class="video-wrapper">
+                <!-- Plyr target video element -->
+                <video id="player" controls crossorigin playsinline>
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                        type="video/mp4" />
+                </video>
+                <div id="hostMsg" class="host-msg">Host paused the video</div>
+            </div>
+
+            <!-- Guest Controls -->
+            <div style="margin-top: 20px;">
+                <button id="resyncBtn" class="btn btn-secondary" style="display: none;">Force Resync</button>
+            </div>
+        </div>
+
+        <!-- Right Section: Chat & Controls -->
+        <div class="sidebar">
+            <div class="room-header">
+                <h3>Room Info</h3>
+                <div class="room-id-display">ID: <span id="roomIdDisplay">...</span> (Click to Copy)</div>
+                <div style="margin-top: 10px;">
+                    Role: <span id="userBadge" class="role-badge">...</span>
+                </div>
+                <div style="margin-top: 12px;">
+                    Participants: <span id="participantsCount">0</span>
+                    <div id="participantsList" class="participants-list" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                </div>
+            </div>
+
+            <div id="sidebarTabs" class="sidebar-tabs">
+                <button id="tabChat" class="tab-btn active">Chat</button>
+                <button id="tabCall" class="tab-btn">Call</button>
+            </div>
+
+            <!-- Video Call Section -->
+            <div class="video-call-section">
+                <div class="call-status">
+                    <span id="callStatusDot" class="status-dot gray"></span>
+                    <span id="callStatusText">Call idle</span>
+                </div>
+                <div class="video-grid hidden">
+                    <video id="localVideo" autoplay playsinline muted class="camera-feed"></video>
+                    <video id="remoteVideo" autoplay playsinline class="camera-feed"></video>
+                </div>
+                <div class="call-controls">
+                    <label style="display:flex;align-items:center;gap:6px;margin-bottom:8px;color:#ccc;font-size:0.9rem;">
+                        <input type="checkbox" id="voiceOnlyChk"> Voice Only
+                    </label>
+                    <button id="joinCallBtn" class="btn btn-primary" style="font-size: 0.9rem; padding: 10px;">Join Call</button>
+                    <button id="muteMicBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px;">Mute Mic</button>
+                    <button id="muteSpeakerBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px;">Mute Speaker</button>
+                    <button id="endCallBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px; display:none;">End Call</button>
+                </div>
+            </div>
+
+            <!-- Host URL Input -->
+            <div id="urlInputContainer" class="url-input-container" style="flex-direction: column; gap: 10px;">
+                <div style="display: flex; gap: 5px; width: 100%;">
+                    <input type="text" id="videoUrlInput" class="input-field" placeholder="YouTube Link or MP4 URL">
+                    <button id="loadVideoBtn" class="btn btn-primary">Load</button>
+                </div>
+                <!-- Local File Stream -->
+                <div style="text-align: center; color: #aaa; font-size: 0.8rem;">--- OR ---</div>
+                <div class="file-input-wrapper btn btn-secondary" style="text-align: center;">
+                    Upload Local File (Stream)
+                    <input type="file" id="localFileInput" accept="video/mp4,video/webm">
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Messages will appear here -->
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" class="input-field" placeholder="Type a message...">
+                    <button id="sendMsgBtn" class="btn btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="utils.js"></script>
+    <script type="module" src="sync.js"></script>
+    <script type="module" src="chat.js"></script>
+    <script type="module" src="room.js"></script>
+    <script type="module" src="videocall.js"></script>
+    <script type="module" src="webrtc.js"></script>
+    <!-- Removed controls.js as Plyr handles UI -->
+</body>
+
+</html>
